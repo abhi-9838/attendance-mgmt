@@ -1,0 +1,13 @@
+'use client';
+import { useApp } from '../../lib/AppContext';
+
+export default function Toast() {
+  const { toast } = useApp();
+  if (!toast) return null;
+  return (
+    <div className={`toast toast-${toast.type}`}>
+      <span>{toast.type === 'success' ? '✓' : '✕'}</span>
+      {toast.msg}
+    </div>
+  );
+}
